@@ -42,4 +42,79 @@ var empty = document.getElementById("empty");
 var filterBtns = document.querySelectorAll("[data-filter]");
 
 
-// الفيتشرز بتتضاف واحدة واحدة، كل واحدة على برانش لوحدها
+// ---------- theme ----------
+
+var theme = localStorage.getItem(THEME_KEY);
+
+if (theme === null) {
+  // first visit: use the system setting
+  if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    theme = "dark";
+  } else {
+    theme = "light";
+  }
+}
+
+function applyTheme() {
+  if (theme === "dark") {
+    document.body.classList.add("dark");
+    themeBtn.textContent = "Light";
+  } else {
+    document.body.classList.remove("dark");
+    themeBtn.textContent = "Dark";
+  }
+}
+
+themeBtn.onclick = function () {
+  if (theme === "dark") {
+    theme = "light";
+  } else {
+    theme = "dark";
+  }
+  localStorage.setItem(THEME_KEY, theme);
+  applyTheme();
+};
+
+
+// ---------- name ----------
+
+var studentName = localStorage.getItem(NAME_KEY);
+if (studentName === null) {
+  studentName = "";
+}
+
+function showGreeting() {
+  if (studentName === "") {
+    greeting.textContent = "Welcome! What is your name?";
+  } else {
+    greeting.textContent = "Welcome back, " + studentName + "!";
+  }
+}
+
+saveName.onclick = function () {
+  var value = nameInput.value.trim();
+  if (value === "") {
+    return;
+  }
+  studentName = value;
+  localStorage.setItem(NAME_KEY, studentName);
+  showGreeting();
+};
+
+forgetMe.onclick = function () {
+  var ok = confirm("Forget your name?");
+  if (!ok) {
+    return;
+  }
+  localStorage.removeItem(NAME_KEY);
+  studentName = "";
+  nameInput.value = "";
+  showGreeting();
+};
+
+
+// ---------- start ----------
+
+applyTheme();
+showGreeting();
+nameInput.value = studentName;
