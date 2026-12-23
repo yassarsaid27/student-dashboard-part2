@@ -141,19 +141,69 @@ taskForm.onsubmit = function (event) {
 };
 
 
+// ---------- filter from the url ----------
+
+var allowed = ["all", "pending", "done"];
+var params = new URLSearchParams(window.location.search);
+var filter = params.get("filter");
+
+if (allowed.indexOf(filter) === -1) {
+  filter = "all";
+}
+
+function setFilter(next) {
+  filter = next;
+
+  var p = new URLSearchParams(window.location.search);
+  p.set("filter", next);
+
+  // replaceState عشان مايتعملش reload ومايزودش history
+  history.replaceState(null, "", "?" + p.toString());
+
+  render();
+}
+
+for (var i = 0; i < filterBtns.length; i++) {
+  filterBtns[i].onclick = function () {
+    setFilter(this.getAttribute("data-filter"));
+  };
+}
+
+
 // ---------- drawing the list ----------
 
 function render() {
   taskList.innerHTML = "";
 
+  var shown = 0;
+
   for (var i = 0; i < tasks.length; i++) {
-    taskList.appendChild(makeRow(tasks[i]));
+    var task = tasks[i];
+
+    if (filter === "pending" && task.done) {
+      continue;
+    }
+    if (filter === "done" && !task.done) {
+      continue;
+    }
+
+    taskList.appendChild(makeRow(task));
+    shown++;
   }
 
-  if (tasks.length === 0) {
+  if (shown === 0) {
     empty.style.display = "block";
   } else {
     empty.style.display = "none";
+  }
+
+  for (var j = 0; j < filterBtns.length; j++) {
+    var btn = filterBtns[j];
+    if (btn.getAttribute("data-filter") === filter) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
   }
 }
 
@@ -202,9 +252,34 @@ function removeTask(id) {
 }
 
 
+// ---------- clock ----------
+
+function tick() {
+  clock.textContent = new Date().toLocaleTimeString();
+}
+
+tick();
+setInterval(tick, 1000);
+
+
+// ---------- online / offline ----------
+
+function checkConnection() {
+  if (navigator.onLine) {
+    offline.style.display = "none";
+  } else {
+    offline.style.display = "block";
+  }
+}
+
+window.addEventListener("online", checkConnection);
+window.addEventListener("offline", checkConnection);
+
+
 // ---------- start ----------
 
 applyTheme();
 showGreeting();
+checkConnection();
 nameInput.value = studentName;
 render();
