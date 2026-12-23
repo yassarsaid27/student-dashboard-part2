@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="offline" class="offline">You are offline. Your changes are still saved on this device.</div>
+
+<div class="topbar">
+  <h1 id="greeting">Welcome!</h1>
+  <div class="topbar-right">
+    <input type="text" id="nameInput" placeholder="Your name">
+    <button id="saveName">Save</button>
+    <button id="forgetMe">Forget me</button>
+    <button id="themeBtn">Dark</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="card-top">
+      <h2>Upcoming tasks</h2>
+      <span id="clock">--:--:--</span>
+    </div>
+
+    <form id="taskForm">
+      <input type="text" id="taskInput" placeholder="Add a task">
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="filters">
+      <button type="button" data-filter="all">All</button>
+      <button type="button" data-filter="pending">Pending</button>
+      <button type="button" data-filter="done">Done</button>
+    </div>
+
+    <ul id="taskList"></ul>
+    <p id="empty" class="empty">No tasks here yet.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
