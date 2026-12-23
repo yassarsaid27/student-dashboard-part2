@@ -2,7 +2,8 @@
 
 A small dashboard built with plain HTML, CSS and JavaScript. No frameworks.
 
-**Live site:** (put the GitHub Pages link here)
+Live site: https://yassarsaid27.github.io/student-dashboard-part2/
+
 
 ![screenshot](screenshot.png)
 
