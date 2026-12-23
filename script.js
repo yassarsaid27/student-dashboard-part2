@@ -113,8 +113,98 @@ forgetMe.onclick = function () {
 };
 
 
+// ---------- tasks ----------
+
+var tasks = load(TASKS_KEY, []);
+
+if (!Array.isArray(tasks)) {
+  tasks = [];
+}
+
+taskForm.onsubmit = function (event) {
+  event.preventDefault();
+
+  var text = taskInput.value.trim();
+  if (text === "") {
+    return;
+  }
+
+  tasks.push({
+    id: Date.now(),
+    text: text,
+    done: false
+  });
+
+  save(TASKS_KEY, tasks);
+  taskInput.value = "";
+  render();
+};
+
+
+// ---------- drawing the list ----------
+
+function render() {
+  taskList.innerHTML = "";
+
+  for (var i = 0; i < tasks.length; i++) {
+    taskList.appendChild(makeRow(tasks[i]));
+  }
+
+  if (tasks.length === 0) {
+    empty.style.display = "block";
+  } else {
+    empty.style.display = "none";
+  }
+}
+
+function makeRow(task) {
+  var li = document.createElement("li");
+  if (task.done) {
+    li.className = "done";
+  }
+
+  var box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = task.done;
+  box.onchange = function () {
+    task.done = !task.done;
+    save(TASKS_KEY, tasks);
+    render();
+  };
+
+  var label = document.createElement("span");
+  // textContent مش innerHTML، عشان لو حد كتب <b> يظهر كنص عادي
+  label.textContent = task.text;
+
+  var del = document.createElement("button");
+  del.textContent = "Delete";
+  del.onclick = function () {
+    removeTask(task.id);
+  };
+
+  li.appendChild(box);
+  li.appendChild(label);
+  li.appendChild(del);
+
+  return li;
+}
+
+function removeTask(id) {
+  var rest = [];
+  for (var i = 0; i < tasks.length; i++) {
+    if (tasks[i].id !== id) {
+      rest.push(tasks[i]);
+    }
+  }
+  tasks = rest;
+  save(TASKS_KEY, tasks);
+  render();
+}
+
+
 // ---------- start ----------
 
 applyTheme();
 showGreeting();
 nameInput.value = studentName;
+render();
