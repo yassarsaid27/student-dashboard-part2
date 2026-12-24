@@ -1,6 +1,6 @@
 # Student Dashboard - Part 2
 
-A small dashboard built with plain HTML, CSS and JavaScript. No frameworks.
+A small dashboard built with plain HTML, CSS and JavaScript. No frameworks. A student dashboard for tasks, themes, and shareable filters.
 
 Live site: https://yassarsaid27.github.io/student-dashboard-part2/
 
